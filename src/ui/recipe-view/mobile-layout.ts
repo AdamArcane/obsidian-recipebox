@@ -527,6 +527,7 @@ export async function renderMobileLayout(
 		autoStart: settings.timerAutoStart,
 		compactByDefault: settings.timerCompactDisplay,
 		rangeDefault: settings.timerRangeDefault,
+		durationPhrases: settings.timerDurationPhrases,
 		recipeName: file.basename,
 		onNavigate: () => {
 			void findOrOpenLeaf(app, RECIPE_VIEW_TYPE, file.path);

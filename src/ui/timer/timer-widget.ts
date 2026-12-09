@@ -13,6 +13,7 @@ export interface TimerOptions {
 	autoStart: boolean;
 	compactByDefault: boolean;
 	rangeDefault: "min" | "max";
+	durationPhrases: string;
 	recipeName: string;
 	onNavigate: () => void;
 }
