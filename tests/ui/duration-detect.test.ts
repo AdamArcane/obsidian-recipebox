@@ -127,6 +127,18 @@ describe("configured fixed phrases", () => {
 		expect(secondsFor("Kook 2 kwartieren", phrases)).toBe(1800);
 	});
 
+	it("does not treat a digit-leading alias as a count multiplier", () => {
+		expect(secondsFor("Wacht 15 minuten", "15 minuten -> 15 min")).toBe(900);
+		expect(secondsFor("Wacht 1.5 uur", "1.5 uur -> 90 min")).toBe(5400);
+	});
+
+	it("treats a comma between digits as a decimal inside an alias", () => {
+		const phrases = "1,5 uur -> 90 min";
+		expect(secondsFor("Wacht 1,5 uur", phrases)).toBe(5400);
+		// The alias must not degrade into the fragments "1" and "5 uur".
+		expect(secondsFor("Voeg 1 theelepel zout toe", phrases)).toBeNull();
+	});
+
 	it("parses a multi-word fixed phrase", () => {
 		expect(secondsFor("Zet een half uur in de oven", "een half uur -> 30 min")).toBe(1800);
 	});

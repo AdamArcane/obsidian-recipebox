@@ -28,19 +28,24 @@ const HOUR_FACTOR = 3600;
 const MIN_FACTOR = 60;
 const SEC_FACTOR = 1;
 
-const TARGET_RE = /^(?:(\d+(?:[.,]\d+)?)\s*)?(hour|hours|h|min|mins|minute|minutes|m|sec|secs|second|seconds|s)$/;
+// The unit words for mapping targets have a single source of truth: the target
+// regex and the lookup below are built from the same lists, so they cannot
+// drift apart and make one of them silently wrong.
+const HOUR_WORDS = ["hour", "hours", "h"];
+const MIN_WORDS = ["min", "mins", "minute", "minutes", "m"];
+const SEC_WORDS = ["sec", "secs", "second", "seconds", "s"];
+
+const UNIT_BY_WORD: Record<string, DurationUnit> = {};
+for (const word of HOUR_WORDS) UNIT_BY_WORD[word] = "hour";
+for (const word of MIN_WORDS) UNIT_BY_WORD[word] = "min";
+for (const word of SEC_WORDS) UNIT_BY_WORD[word] = "sec";
+
+const TARGET_RE = new RegExp(`^(?:(\\d+(?:[.,]\\d+)?)\\s*)?(${[...HOUR_WORDS, ...MIN_WORDS, ...SEC_WORDS].join("|")})$`);
 
 function unitFactor(unit: DurationUnit): number {
 	if (unit === "hour") return HOUR_FACTOR;
 	if (unit === "min") return MIN_FACTOR;
 	return SEC_FACTOR;
-}
-
-function unitForWord(word: string): DurationUnit | null {
-	if (word === "hour" || word === "hours" || word === "h") return "hour";
-	if (word === "min" || word === "mins" || word === "minute" || word === "minutes" || word === "m") return "min";
-	if (word === "sec" || word === "secs" || word === "second" || word === "seconds" || word === "s") return "sec";
-	return null;
 }
 
 /**
@@ -54,8 +59,7 @@ export function parseDurationTarget(raw: string): DurationTarget | null {
 
 	const match = TARGET_RE.exec(target);
 	if (!match) return null;
-	const unit = unitForWord(match[2]);
-	if (!unit) return null;
+	const unit = UNIT_BY_WORD[match[2]];
 	if (match[1]) {
 		const value = parseFloat(match[1].replace(",", "."));
 		return { kind: "fixed", seconds: Math.round(value * unitFactor(unit)) };
@@ -104,6 +108,18 @@ interface FixedPhraseGroup {
 	aliases: string[];
 }
 
+// A comma between digits is a decimal divider (matching NUM), not an alias
+// separator: "1,5 uur" is one alias, not the fragments "1" and "5 uur".
+function splitAliases(aliasesText: string): string[] {
+	const merged: string[] = [];
+	for (const part of aliasesText.normalize("NFC").split(",").map((value) => value.trim().toLowerCase())) {
+		const previous = merged[merged.length - 1];
+		if (previous !== undefined && /\d$/.test(previous) && /^\d/.test(part)) merged[merged.length - 1] = `${previous},${part}`;
+		else if (part) merged.push(part);
+	}
+	return merged;
+}
+
 export function compileDurationPhrases(phrases = ""): DurationLookup {
 	const unitAliases: Record<DurationUnit, string[]> = { hour: [], min: [], sec: [] };
 	const unitByAlias = new Map<string, DurationUnit>();
@@ -122,7 +138,7 @@ export function compileDurationPhrases(phrases = ""): DurationLookup {
 		// the user sees the line is ignored without losing the rest of the block.
 		if (!target) continue;
 
-		for (const alias of aliasesText.normalize("NFC").split(",").map((value) => value.trim().toLowerCase()).filter(Boolean)) {
+		for (const alias of splitAliases(aliasesText)) {
 			// Later definitions win, including when a word changes category.
 			unitByAlias.delete(alias);
 			rangeAliases.delete(alias);
@@ -168,7 +184,10 @@ export function compileDurationPhrases(phrases = ""): DurationLookup {
 			.sort((a, b) => b.length - a.length)
 			.map(aliasPattern)
 			.join("|");
-		sources.push(`(?<${name}>(?:${NUM}\\s+)?(?:${aliases}))`);
+		// The count prefix is its own named group so an alias that itself starts
+		// with digits ("15 minuten") is not mistaken for a multiplier, and the
+		// \b guard stops the scan from re-entering a number mid-token.
+		sources.push(`(?:\\b(?<${name}n>${NUM})\\s+)?(?<${name}>(?:${aliases}))`);
 		fixed[name] = group.seconds;
 	}
 
@@ -202,12 +221,11 @@ export function matchToSeconds(m: RegExpExecArray, rangeDefault: "min" | "max", 
 		for (const [name, targetSeconds] of Object.entries(lookup.fixed)) {
 			const matched = m.groups[name];
 			if (!matched) continue;
-			// "2 quartos de hora" scales the target; a phrase without a leading
-			// number counts once ("um quarto de hora"). The greedy optional prefix
-			// can match grammatical nonsense ("10 um quarto de hora"), which is
-			// harmless here.
-			const leading = /^\s*(\d+(?:[.,]\d+)?)/.exec(matched);
-			const multiplier = leading ? parseFloat(leading[1].replace(",", ".")) : 1;
+			// "2 kwartieren" scales the target; a phrase without a count prefix
+			// counts once ("een kwartier"). The prefix can still match
+			// grammatical nonsense ("10 een kwartier"), which is harmless here.
+			const count = m.groups[`${name}n`];
+			const multiplier = count ? parseFloat(count.replace(",", ".")) : 1;
 			return Math.round(multiplier * targetSeconds);
 		}
 	}
