@@ -50,4 +50,19 @@ describe("DURATION_RE / matchToSeconds", () => {
 	it("does not match text with no duration", () => {
 		expect(firstMatch("Season with salt and pepper")).toBeNull();
 	});
+
+	it("parses a decimal comma", () => {
+		const m = firstMatch("Cook 1,5 hours")!;
+		expect(matchToSeconds(m, "max")).toBe(5400);
+	});
+
+	it("parses a half hour written with a comma", () => {
+		const m = firstMatch("Wait 0,5 hours")!;
+		expect(matchToSeconds(m, "max")).toBe(1800);
+	});
+
+	it("rounds after multiplying: 1.5 hours is 90 minutes, not 2 hours", () => {
+		const m = firstMatch("Cook 1.5 hours")!;
+		expect(matchToSeconds(m, "max")).toBe(5400);
+	});
 });
