@@ -3,11 +3,16 @@
  * with interactive TimerWidget elements.
  */
 import { setIcon } from "obsidian";
-import { DURATION_RE, matchToSeconds } from "./duration-detect";
+import { getDurationPhrases, matchToSeconds } from "./duration-detect";
 import { TimerWidget, TimerOptions } from "./timer-widget";
 export type { TimerOptions };
 
 export function processTimerNodes(container: HTMLElement, opts: TimerOptions): void {
+	// The lookup and its regex are memoised on the settings string. A global
+	// regex remembers lastIndex, so reset it before each text node; this walk is
+	// synchronous, so the shared instance cannot be interleaved with another.
+	const lookup = getDurationPhrases(opts.durationPhrases);
+	const re = lookup.re;
 	const walker = activeDocument.createTreeWalker(container, NodeFilter.SHOW_TEXT);
 	const toReplace: Array<{ node: Text; matches: RegExpExecArray[] }> = [];
 
@@ -18,13 +23,13 @@ export function processTimerNodes(container: HTMLElement, opts: TimerOptions): v
 		// link; a timer button nested in an anchor would fight the link click.
 		if (text.parentElement?.closest("a")) continue;
 		const content = text.textContent ?? "";
-		DURATION_RE.lastIndex = 0;
-		if (!DURATION_RE.test(content)) continue;
+		re.lastIndex = 0;
+		if (!re.test(content)) continue;
 
-		DURATION_RE.lastIndex = 0;
+		re.lastIndex = 0;
 		const matches: RegExpExecArray[] = [];
 		let m: RegExpExecArray | null;
-		while ((m = DURATION_RE.exec(content)) !== null) matches.push(m);
+		while ((m = re.exec(content)) !== null) matches.push(m);
 		if (matches.length > 0) toReplace.push({ node: text, matches });
 	}
 
@@ -39,7 +44,7 @@ export function processTimerNodes(container: HTMLElement, opts: TimerOptions): v
 				frag.appendChild(activeDocument.createTextNode(content.slice(cursor, matchStart)));
 			}
 
-			const seconds = matchToSeconds(match, opts.rangeDefault);
+			const seconds = matchToSeconds(match, opts.rangeDefault, lookup);
 			if (seconds > 0) {
 				const btn = createSpan({ cls: "rb-duration-btn", attr: { role: "button", tabindex: "0" } });
 				const iconSpan = btn.createSpan({ cls: "rb-duration-icon" });
