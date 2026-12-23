@@ -19,6 +19,7 @@ export type FilterableType = FieldType | "tag";
 export const OPERATORS: Record<FilterableType, readonly { id: string; label: string }[]> = {
 	number: [
 		{ id: "eq", label: translateUi("equals") },
+		{ id: "neq", label: translateUi("does not equal") },
 		{ id: "gt", label: translateUi("greater than") },
 		{ id: "lt", label: translateUi("less than") },
 		{ id: "between", label: translateUi("between") },
@@ -37,6 +38,7 @@ export const OPERATORS: Record<FilterableType, readonly { id: string; label: str
 	],
 	string: [
 		{ id: "eq", label: translateUi("equals") },
+		{ id: "neq", label: translateUi("does not equal") },
 		{ id: "contains", label: translateUi("contains") },
 		{ id: "one-of", label: translateUi("is one of") },
 	],

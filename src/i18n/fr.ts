@@ -49,6 +49,7 @@ export const french: Record<string, string> = {
 	"Suggest a meal": "Suggérer un repas",
 	"Open recipe dashboard": "Ouvrir le tableau de bord des recettes",
 	"equals": "est égal à",
+	"does not equal": "est différent de",
 	"greater than": "supérieur à",
 	"less than": "inférieur à",
 	"between": "est entre",

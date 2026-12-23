@@ -1,7 +1,8 @@
 /**
  * Evaluates whether a recipe matches a given filter set.
  * All filters are ANDed. A recipe missing a field entirely fails any filter
- * on that field -- there is no special "missing field" mode in this version.
+ * on that field, except the negative ones ("neq", "not-within-last") --
+ * there is no special "missing field" mode in this version.
  *
  * Array-valued fields (e.g. cuisine: [Italian, French]) are handled by checking
  * whether *any* element in the array satisfies the operator. String values
@@ -39,6 +40,15 @@ function coerceDate(val: unknown): Date | null {
 	return isNaN(d.getTime()) ? null : d;
 }
 
+function equalsValue(v: unknown, expected: unknown): boolean {
+	if (typeof v === "number") return v === expected;
+	if (typeof v === "boolean") return v === expected;
+	const s = asStr(v);
+	// A row switched over from "one of" still holds an array, which has no
+	// lowercase form and used to throw here.
+	return s !== null && typeof expected === "string" && s.toLowerCase() === expected.toLowerCase();
+}
+
 function evaluateFilter(
 	meta: Record<string, unknown>,
 	tags: string[],
@@ -64,9 +74,10 @@ function evaluateFilter(
 	// correctly even if the recipe uses a recognized alternate spelling.
 	const raw = findValue(meta, [filter.field]);
 	if (raw === undefined || raw === null) {
-		// "not-within-last" is the one operator where a missing field passes --
-		// a recipe never made is definitionally not "made recently."
-		return filter.operator === "not-within-last";
+		// Negative operators pass on a missing field: a recipe never made is
+		// definitionally not "made recently", and one with no cuisine does not
+		// have the cuisine being excluded.
+		return filter.operator === "not-within-last" || filter.operator === "neq";
 	}
 
 	// Flatten to array so every operator can use .some() without branching.
@@ -74,12 +85,12 @@ function evaluateFilter(
 
 	switch (filter.operator) {
 		case "eq":
-			return values.some(v => {
-				if (typeof v === "number") return v === (filter.value as number);
-				if (typeof v === "boolean") return v === filter.value;
-				const s = asStr(v);
-				return s !== null && s.toLowerCase() === (filter.value as string).toLowerCase();
-			});
+			return values.some(v => equalsValue(v, filter.value));
+
+		// every(), not a negated some() on one element: a list property is only
+		// "not chicken" when none of its entries is chicken.
+		case "neq":
+			return values.every(v => !equalsValue(v, filter.value));
 
 		case "gt": return values.some(v => typeof v === "number" && v > (filter.value as number));
 		case "lt": return values.some(v => typeof v === "number" && v < (filter.value as number));

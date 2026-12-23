@@ -56,6 +56,20 @@ describe("matchesFilters", () => {
 		expect(matchesFilters({ cuisine: "french" }, [], filters)).toBe(false);
 	});
 
+	it("excludes matching values with 'neq', keeping recipes without the field", () => {
+		const filters: FieldFilter[] = [{ field: "protein", operator: "neq", value: "chicken" }];
+		expect(matchesFilters({ protein: "[[Chicken]]" }, [], filters)).toBe(false);
+		expect(matchesFilters({ protein: ["tofu", "chicken"] }, [], filters)).toBe(false);
+		expect(matchesFilters({ protein: "beef" }, [], filters)).toBe(true);
+		expect(matchesFilters({}, [], filters)).toBe(true);
+	});
+
+	it("compares numbers with 'neq'", () => {
+		const filters: FieldFilter[] = [{ field: "servings", operator: "neq", value: 4 }];
+		expect(matchesFilters({ servings: 4 }, [], filters)).toBe(false);
+		expect(matchesFilters({ servings: 2 }, [], filters)).toBe(true);
+	});
+
 	it("matches array-valued fields when any element satisfies the operator", () => {
 		const filters: FieldFilter[] = [{ field: "cuisine", operator: "eq", value: "french" }];
 		expect(matchesFilters({ cuisine: ["Italian", "French"] }, [], filters)).toBe(true);
