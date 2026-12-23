@@ -1,3 +1,9 @@
+## [0.5.1](https://github.com/AdamArcane/obsidian-recipebox/compare/0.5.0...0.5.1) (2026-12-23)
+
+### Bug Fixes
+
+* patch css-what and parse5 advisories ([e0fe148](https://github.com/AdamArcane/obsidian-recipebox/commit/e0fe148636623689074e0d17d4dd665cd6d615af))
+
 ## [0.5.0](https://github.com/AdamArcane/obsidian-recipebox/compare/0.4.1...0.5.0) (2026-12-23)
 
 ### Features
