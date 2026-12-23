@@ -9,9 +9,16 @@ describe("resolveNutritionDisplay", () => {
 		expect(resolveNutritionDisplay({}, CALORIES, DEFAULT_SETTINGS, 4, 1)).toBe("—");
 	});
 
-	it("scales the raw value by the multiplier", () => {
-		const settings = { ...DEFAULT_SETTINGS, nutritionSource: "per-serving" as const, nutritionDisplay: "per-serving" as const };
-		expect(resolveNutritionDisplay({ calories: 100 }, CALORIES, settings, 4, 2)).toBe("200");
+	it.each([
+		["per-serving", "per-serving", 4, "100"],
+		["per-serving", "total", 4, "800"],
+		["recipe-total", "total", 4, "200"],
+		["recipe-total", "per-serving", 4, "25"],
+		["per-serving", "total", null, "100"],
+		["recipe-total", "per-serving", null, "200"],
+	] as const)("at 2x, %s source shown as %s with %s servings is %s", (nutritionSource, nutritionDisplay, servings, expected) => {
+		const settings = { ...DEFAULT_SETTINGS, nutritionSource, nutritionDisplay };
+		expect(resolveNutritionDisplay({ calories: 100 }, CALORIES, settings, servings, 2)).toBe(expected);
 	});
 
 	it("converts per-serving source to total display using servings", () => {

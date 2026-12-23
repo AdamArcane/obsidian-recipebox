@@ -40,17 +40,24 @@ export function resolveNutritionDisplay(
 	const source = settings.nutritionSource;
 	const display = settings.nutritionDisplay;
 
-	let value = raw * multiplier;
+	let value = raw;
+	// The basis of the number being shown. Stays at the source basis when it
+	// can't be converted for lack of a servings count.
+	let basis: "per-serving" | "total" = source === "per-serving" ? "per-serving" : "total";
 
-	if (source !== display) {
-		if (!servings || servings <= 0) {
-			// Can't convert without servings — show raw scaled value
-		} else if (source === "per-serving" && display === "total") {
+	if (servings && servings > 0) {
+		if (source === "per-serving" && display === "total") {
 			value *= servings;
+			basis = "total";
 		} else if (source === "recipe-total" && display === "per-serving") {
 			value /= servings;
+			basis = "per-serving";
 		}
 	}
+
+	// Scaling a recipe makes more servings, not bigger ones, so only a total
+	// follows the multiplier (servings here is the unscaled count).
+	if (basis === "total") value *= multiplier;
 
 	return formatNutritionNumber(value) + (field.unit ? " " + field.unit : "");
 }

@@ -1,5 +1,5 @@
 /**
- * Resolves nutrition as raw scaled numbers rather than resolveNutritionDisplay()'s
+ * Resolves nutrition as raw numbers (only recipe totals are scaled) rather than resolveNutritionDisplay()'s
  * formatted display text -- Importable Markdown YAML, JSON, and JSON-LD all need
  * machine-readable values. Deliberately skips the per-serving/total display
  * conversion resolveNutritionDisplay() does: that conversion exists for showing
@@ -34,7 +34,9 @@ function resolveRawValue(
 	const configuredKey = settings[field.settingsKey] as string;
 	const lookupKeys = [configuredKey, ...field.aliases.filter((a) => a !== configuredKey)];
 	const raw = fmNutrient(frontmatter, lookupKeys);
-	return raw === null ? null : raw * multiplier;
+	if (raw === null) return null;
+	// A per-serving value doesn't change when the recipe is scaled.
+	return settings.nutritionSource === "recipe-total" ? raw * multiplier : raw;
 }
 
 export function resolveRawNutrition(
