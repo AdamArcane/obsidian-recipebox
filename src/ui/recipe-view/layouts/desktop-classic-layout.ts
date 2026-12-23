@@ -81,6 +81,7 @@ export const renderDesktopClassicLayout: RecipeLayoutRenderer = async ({
                 autoStart: context.settings.timerAutoStart,
                 compactByDefault: context.settings.timerCompactDisplay,
                 rangeDefault: context.settings.timerRangeDefault,
+                durationPhrases: context.settings.timerDurationPhrases,
                 recipeName: context.file.basename,
                 onNavigate: () => {
                     void findOrOpenLeaf(app, RECIPE_VIEW_TYPE, context.file.path);

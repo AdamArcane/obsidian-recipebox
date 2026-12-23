@@ -300,6 +300,7 @@ export function mergeSettings(raw: unknown): RecipeBoxSettings {
 		timerAutoStart: bool(r.timerAutoStart, d.timerAutoStart),
 		timerCompactDisplay: bool(r.timerCompactDisplay, d.timerCompactDisplay),
 		timerRangeDefault: oneOf<"min" | "max">(r.timerRangeDefault, ["min", "max"], d.timerRangeDefault),
+		timerDurationPhrases: str(r.timerDurationPhrases, d.timerDurationPhrases),
 
 		autoAddOnSync: bool(r.autoAddOnSync, d.autoAddOnSync),
 		autoAddTagFilter: str(r.autoAddTagFilter, d.autoAddTagFilter),

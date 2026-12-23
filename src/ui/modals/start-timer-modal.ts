@@ -47,7 +47,7 @@ export class StartTimerModal extends BaseModal {
 	}
 
 	private submit(): void {
-		const seconds = parseDurationInput(this.durationInput.value, this.settings.timerRangeDefault);
+		const seconds = parseDurationInput(this.durationInput.value, this.settings.timerRangeDefault, this.settings.timerDurationPhrases);
 		if (seconds === null) {
 			new Notice(translateUi("Enter a valid duration, such as 10 min, 1 hour 30 min, 1:30, or 90."));
 			return;

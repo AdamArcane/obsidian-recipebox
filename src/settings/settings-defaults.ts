@@ -100,6 +100,7 @@ export const DEFAULT_SETTINGS: RecipeBoxSettings = {
 	timerAutoStart: false,
 	timerCompactDisplay: false,
 	timerRangeDefault: "max",
+	timerDurationPhrases: "",
 
 	autoAddOnSync: false,
 	autoAddTagFilter: "",

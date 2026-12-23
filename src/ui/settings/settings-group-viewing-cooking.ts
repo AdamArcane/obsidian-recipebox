@@ -8,6 +8,7 @@ import { NUTRITION_DISPLAY_OPTIONS, NUTRITION_SOURCE_OPTIONS, TIMER_RANGE_OPTION
 import { sectionPage } from "./section-row-host";
 import { renderSectionRecipeView } from "./section-recipe-view";
 import { renderSectionHealthSafety } from "./section-health-safety";
+import { renderDurationPhrasesRow } from "./section-timer-duration-phrases";
 
 export function buildViewingCookingGroup(ctx: SettingsBuildContext): SettingsDefinition {
 	const { app, plugin } = ctx;
@@ -75,6 +76,13 @@ export function buildViewingCookingGroup(ctx: SettingsBuildContext): SettingsDef
 								aliases: ["timers"],
 								visible: () => plugin.settings.timersEnabled,
 								control: { type: "dropdown", key: "timerRangeDefault", options: TIMER_RANGE_OPTIONS },
+							},
+							{
+								name: translateUi("Duration phrases"),
+								desc: translateUi("Teach the timer which localized words mean a duration, such as 'quarto de hora -> 15 min' or 'hora -> hour'. One mapping per line."),
+								aliases: ["timers", "duration"],
+								visible: () => plugin.settings.timersEnabled,
+								render: (setting) => renderDurationPhrasesRow(setting, plugin.settings, save),
 							},
 						],
 					},

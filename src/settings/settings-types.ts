@@ -133,6 +133,7 @@ export interface RecipeBoxSettings {
 	timerAutoStart: boolean;
 	timerCompactDisplay: boolean;
 	timerRangeDefault: "min" | "max";
+	timerDurationPhrases: string;
 
 	// Meal-plan-to-grocery sync
 	autoAddOnSync: boolean;

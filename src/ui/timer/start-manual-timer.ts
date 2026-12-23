@@ -25,6 +25,7 @@ export function startManualTimer(app: App, settings: RecipeBoxSettings, seconds:
 		autoStart: true,
 		compactByDefault: settings.timerCompactDisplay,
 		rangeDefault: settings.timerRangeDefault,
+		durationPhrases: settings.timerDurationPhrases,
 		recipeName: linkedRecipe ? linkedRecipe.basename : translateUi("Timer"),
 		onNavigate: () => {
 			if (linkedRecipe) void findOrOpenLeaf(app, RECIPE_VIEW_TYPE, linkedRecipe.path);
