@@ -339,7 +339,7 @@
 /* ── View wrapper ────────────────────────────────────────────────────────── */
 
 .rb-recipe-view {
-  max-width: 860px;
+  max-width: var(--rb-max-width, 860px);
   margin: 0 auto;
   padding: 1.5rem 1.75rem 3rem;
   font-size: var(--font-ui-medium);
@@ -347,7 +347,8 @@
 }
 
 .rb-recipe-view.rb-layout-desktop-two-column {
-  max-width: 1180px;
+  /* Offset from the same variable so one width slider drives both layouts. */
+  max-width: calc(var(--rb-max-width, 860px) + 320px);
 }
 
 /* ── Title block ─────────────────────────────────────────────────────────── */
@@ -6701,4 +6702,119 @@ input[type='search'].rb-gallery-search {
   color: var(--text-muted);
   padding: 0.15rem 0;
   word-break: break-word;
+}
+
+/* ── Style Settings ──────────────────────────────────────────────────────── */
+
+/* Read by the optional Style Settings plugin. Kept at the end of the file so
+   the rules below win over the equally specific body.is-mobile rules.
+   Defaults must match the unstyled look: Style Settings applies them as soon
+   as it is installed. */
+
+/* @settings
+
+name: Recipe Box
+id: recipe-box
+settings:
+  - id: recipe-view-heading
+    title: Recipe view
+    type: heading
+    level: 2
+  - id: rb-max-width
+    title: Max width
+    description: Maximum width of the recipe view. The two-column layout is 320px wider.
+    type: variable-number-slider
+    default: 860
+    min: 500
+    max: 1400
+    step: 20
+    format: px
+  - id: rb-hero-ratio
+    title: Hero image aspect ratio
+    description: Shape of the recipe image. Leave unset to keep the image's own shape.
+    type: class-select
+    allowEmpty: true
+    default: none
+    options:
+      - label: Square (1:1)
+        value: rb-hero-square
+      - label: Standard (4:3)
+        value: rb-hero-standard
+      - label: Widescreen (16:9)
+        value: rb-hero-widescreen
+      - label: Cinematic (2:1)
+        value: rb-hero-cinematic
+  - id: rb-hide-hero
+    title: Hide hero image
+    type: class-toggle
+    default: false
+  - id: rb-compact-ingredients
+    title: Compact ingredients
+    description: Less vertical space between ingredient rows.
+    type: class-toggle
+    default: false
+  - id: shopping-assistant-heading
+    title: Shopping Assistant
+    type: heading
+    level: 2
+  - id: rb-compact-grocery
+    title: Compact grocery list
+    description: Shorter grocery list rows.
+    type: class-toggle
+    default: false
+  - id: rb-compact-meal-plan
+    title: Compact meal plan panel
+    description: Tighter spacing in the meal plan carousel.
+    type: class-toggle
+    default: false
+
+*/
+
+body.rb-hero-square { --rb-hero-ratio: 1 / 1; }
+body.rb-hero-standard { --rb-hero-ratio: 4 / 3; }
+body.rb-hero-widescreen { --rb-hero-ratio: 16 / 9; }
+body.rb-hero-cinematic { --rb-hero-ratio: 2 / 1; }
+
+/* height and max-height are released or they override the chosen ratio. */
+body:is(.rb-hero-square, .rb-hero-standard, .rb-hero-widescreen, .rb-hero-cinematic) .rb-recipe-view .rb-image-card .rb-recipe-image {
+  aspect-ratio: var(--rb-hero-ratio);
+  height: auto;
+  max-height: none;
+}
+
+body.rb-hide-hero .rb-recipe-view .rb-image-card {
+  display: none;
+}
+
+body.rb-compact-ingredients .rb-ingredient-row {
+  padding-top: 0.05rem;
+  padding-bottom: 0.05rem;
+  min-height: 0;
+}
+
+body.rb-compact-grocery .rb-gv-item-row {
+  padding-top: 0.2rem;
+  padding-bottom: 0.2rem;
+  min-height: 1.75rem;
+}
+
+body.rb-compact-meal-plan .rb-gv-carousel-section {
+  margin-bottom: 0.35rem;
+  padding-bottom: 0.35rem;
+}
+
+body.rb-compact-meal-plan .rb-gv-carousel-header {
+  margin-bottom: 0.2rem;
+}
+
+body.rb-compact-meal-plan .rb-gv-carousel-track {
+  gap: 0.5rem;
+}
+
+body.rb-compact-meal-plan .rb-gv-carousel-thumb {
+  height: 44px;
+}
+
+body.rb-compact-meal-plan .rb-gv-carousel-info {
+  padding: 0.2rem 0.3rem 0.25rem;
 }

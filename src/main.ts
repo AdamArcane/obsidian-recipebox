@@ -71,6 +71,10 @@ export default class RecipeBoxPlugin extends Plugin {
 			(leaf, file) => this.openCurrentFileAsRecipe(leaf, file)
 		);
 
+		// Style Settings may have scanned the stylesheets before ours was added,
+		// which leaves Recipe Box missing from its list until Obsidian restarts.
+		this.app.workspace.trigger("parse-style-settings");
+
 		this.app.workspace.onLayoutReady(() => {
 			// Read the meal plan note too, so a plan synced in while Obsidian was
 			// closed shows up without opening the Grocery view first.
