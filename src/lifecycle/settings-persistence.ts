@@ -238,6 +238,7 @@ export function mergeSettings(raw: unknown): RecipeBoxSettings {
 		openGalleryOnFolderClickSubfolders: bool(r.openGalleryOnFolderClickSubfolders, d.openGalleryOnFolderClickSubfolders),
 		mealPlanPath: str(r.mealPlanPath, d.mealPlanPath),
 		groceryListPath: str(r.groceryListPath, d.groceryListPath),
+		groceryListHeading: str(r.groceryListHeading, d.groceryListHeading),
 		ingredientsHeading: str(r.ingredientsHeading, d.ingredientsHeading),
 		instructionsHeading: str(r.instructionsHeading, d.instructionsHeading),
 		notesHeading: str(r.notesHeading, d.notesHeading),

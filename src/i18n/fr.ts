@@ -712,6 +712,8 @@ export const french: Record<string, string> = {
 	"meal plan": "planning des repas",
 	"Grocery list note path": "Chemin de la note de courses",
 	"Path to the note used as your grocery list. Created automatically if it doesn't exist. Supports {token} date patterns, e.g. \"Groceries/{YYYY}/Week {ww}.md\".": "Chemin de la note de courses, créée au besoin. Les variables de date sont prises en charge, ex. « Courses/{YYYY}/Semaine {ww}.md ».",
+	"Grocery list heading": "Titre de la liste de courses",
+	"Title written at the top of the grocery list note. Applied the next time the list is updated.": "Titre inscrit en haut de la note de courses. Appliqué à la prochaine mise à jour de la liste.",
 	"grocery path": "chemin des courses",
 	"shopping list note": "note de liste de courses",
 	"Recipe note headings": "Titres des sections de recette",

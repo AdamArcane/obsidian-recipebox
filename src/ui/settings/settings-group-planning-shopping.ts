@@ -39,6 +39,11 @@ export function buildPlanningShoppingGroup(ctx: SettingsBuildContext): SettingsD
 								aliases: [translateUi("grocery path"), translateUi("shopping list note"), "groceries"],
 								render: (setting) => renderNotePathRow(app, plugin, "groceryListPath", setting),
 							},
+							{
+								name: translateUi("Grocery list heading"),
+								desc: translateUi("Title written at the top of the grocery list note. Applied the next time the list is updated."),
+								control: { type: "text", key: "groceryListHeading" },
+							},
 						],
 					},
 					{

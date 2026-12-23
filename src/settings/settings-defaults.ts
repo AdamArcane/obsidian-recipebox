@@ -39,6 +39,7 @@ export const DEFAULT_SETTINGS: RecipeBoxSettings = {
 	openGalleryOnFolderClickSubfolders: false,
 	mealPlanPath: "Meal Plan.md",
 	groceryListPath: "Grocery List.md",
+	groceryListHeading: "Grocery List",
 	ingredientsHeading: "Ingredients",
 	instructionsHeading: "Instructions",
 	notesHeading: "Notes",

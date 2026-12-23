@@ -9,6 +9,7 @@ import { categorize } from "../category-match";
 import { readNoteOrEmpty, writeNote, resolveNotePath } from "../../utils/vault-notes";
 import { parseGroceryNoteText, GrocerySection } from "./parse";
 import { renderGroceryLine, renderGrocerySections } from "./render";
+import { groceryTitleLine } from "./title";
 import { ingredientParserOptions } from "../../parser/ingredient-parse";
 
 export function mergeIntoGroceryText(noteText: string, contributions: ContributionMap, settings: RecipeBoxSettings): string {
@@ -71,7 +72,7 @@ export function removeFromGroceryText(noteText: string, contributions: Contribut
 export async function addToGroceryNote(app: App, contributions: ContributionMap, settings: RecipeBoxSettings): Promise<void> {
 	if (Object.keys(contributions).length === 0) return;
 	const path = resolveNotePath(settings.groceryListPath);
-	const text = await readNoteOrEmpty(app, path) || "# Grocery List\n";
+	const text = await readNoteOrEmpty(app, path) || `${groceryTitleLine(settings)}\n`;
 	await writeNote(app, path, mergeIntoGroceryText(text, contributions, settings));
 }
 

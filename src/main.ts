@@ -23,6 +23,7 @@ import { GALLERY_VIEW_TYPE, GalleryView } from "./ui/gallery-view";
 import { DASHBOARD_VIEW_TYPE } from "./ui/dashboard-view";
 import { scrollToHeading } from "./ui/recipe-view/jump-bar";
 import { createFolderClickGalleryController, FolderClickGalleryController } from "./lifecycle/register-folder-click-gallery";
+import { groceryTitleLine } from "./grocery/grocery-note/title";
 
 export default class RecipeBoxPlugin extends Plugin {
 	settings!: RecipeBoxSettings;
@@ -218,7 +219,7 @@ export default class RecipeBoxPlugin extends Plugin {
 	async navigateToGroceryCategory(category: string): Promise<void> {
 		const path = resolveNotePath(this.settings.groceryListPath);
 		let file = this.app.vault.getFileByPath(path);
-		if (!file) file = await this.app.vault.create(path, "# Grocery List\n");
+		if (!file) file = await this.app.vault.create(path, `${groceryTitleLine(this.settings)}\n`);
 		const leaf = this.app.workspace.getLeaf("tab");
 		await leaf.openFile(file);
 		window.setTimeout(() => scrollToHeading(leaf.view.containerEl, category), 50);

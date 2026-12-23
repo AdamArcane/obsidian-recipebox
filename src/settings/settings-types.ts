@@ -60,6 +60,7 @@ export interface RecipeBoxSettings {
 	openGalleryOnFolderClickSubfolders: boolean;
 	mealPlanPath: string;
 	groceryListPath: string;
+	groceryListHeading: string;
 	ingredientsHeading: string;
 	instructionsHeading: string;
 	notesHeading: string;

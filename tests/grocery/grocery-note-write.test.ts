@@ -10,6 +10,15 @@ import { DEFAULT_SETTINGS } from "../../src/settings/settings-defaults";
 import type { ContributionMap } from "../../src/types";
 
 describe("mergeIntoGroceryText", () => {
+	it.each([
+		["Boodschappen", "# Boodschappen"],
+		["## Boodschappen", "# Boodschappen"],
+		["  ", "# Grocery List"],
+	])("titles the note from the heading setting %j", (groceryListHeading, expected) => {
+		const result = mergeIntoGroceryText("# Grocery List\n", {}, { ...DEFAULT_SETTINGS, groceryListHeading });
+		expect(result).toBe(expected);
+	});
+
 	it("adds a new contribution as a new item under its categorized section", () => {
 		const contributions: ContributionMap = { "flour|cup": { name: "flour", unit: "cup", quantity: 2 } };
 		const result = mergeIntoGroceryText("# Grocery List\n", contributions, DEFAULT_SETTINGS);

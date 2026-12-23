@@ -15,6 +15,7 @@ import { addToMealPlan, addToGroceryOnly, removeFromMealPlan, rescheduleMealPlan
 import { addGroceryItem, updateGroceryItem, removeGroceryItem, removeFromGroceryByKey } from "./grocery-item-actions";
 import { syncMealPlanNote, GroceryManagerSink } from "../meal-plan/meal-plan-note-sync";
 import { toggleGroceryNoteItemChecked, resetGroceryNoteChecks, setAllGroceryNoteChecks } from "./grocery-note/read";
+import { groceryTitleLine } from "./grocery-note/title";
 
 export { GroceryManagerSink };
 
@@ -198,7 +199,7 @@ export class GroceryManager extends Events {
 		s.state.groceryContributions = {};
 		s.state.collapsedSections = {};
 		await this.sink.save();
-		await writeNote(this.app, resolveNotePath(s.groceryListPath), "# Grocery List\n");
+		await writeNote(this.app, resolveNotePath(s.groceryListPath), `${groceryTitleLine(s)}\n`);
 		this.items = [];
 		this.trigger("change");
 	}
