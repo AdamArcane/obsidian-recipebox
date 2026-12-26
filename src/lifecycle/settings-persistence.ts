@@ -238,6 +238,7 @@ export function mergeSettings(raw: unknown): RecipeBoxSettings {
 		openGalleryOnFolderClickSubfolders: bool(r.openGalleryOnFolderClickSubfolders, d.openGalleryOnFolderClickSubfolders),
 		mealPlanPath: str(r.mealPlanPath, d.mealPlanPath),
 		groceryListPath: str(r.groceryListPath, d.groceryListPath),
+		groceryListHeading: str(r.groceryListHeading, d.groceryListHeading),
 		ingredientsHeading: str(r.ingredientsHeading, d.ingredientsHeading),
 		instructionsHeading: str(r.instructionsHeading, d.instructionsHeading),
 		notesHeading: str(r.notesHeading, d.notesHeading),
@@ -300,6 +301,7 @@ export function mergeSettings(raw: unknown): RecipeBoxSettings {
 		timerAutoStart: bool(r.timerAutoStart, d.timerAutoStart),
 		timerCompactDisplay: bool(r.timerCompactDisplay, d.timerCompactDisplay),
 		timerRangeDefault: oneOf<"min" | "max">(r.timerRangeDefault, ["min", "max"], d.timerRangeDefault),
+		timerDurationPhrases: str(r.timerDurationPhrases, d.timerDurationPhrases),
 
 		autoAddOnSync: bool(r.autoAddOnSync, d.autoAddOnSync),
 		autoAddTagFilter: str(r.autoAddTagFilter, d.autoAddTagFilter),

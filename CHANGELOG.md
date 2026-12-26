@@ -1,3 +1,24 @@
+## [0.5.1](https://github.com/AdamArcane/obsidian-recipebox/compare/0.5.0...0.5.1) (2026-12-23)
+
+### Bug Fixes
+
+* patch css-what and parse5 advisories ([e0fe148](https://github.com/AdamArcane/obsidian-recipebox/commit/e0fe148636623689074e0d17d4dd665cd6d615af))
+
+## [0.5.0](https://github.com/AdamArcane/obsidian-recipebox/compare/0.4.1...0.5.0) (2026-12-23)
+
+### Features
+
+* add "does not equal" property filter ([a742974](https://github.com/AdamArcane/obsidian-recipebox/commit/a742974f50943b751e79db0376a3fdd1c8a852ed)), closes [#41](https://github.com/AdamArcane/obsidian-recipebox/issues/41)
+* add configurable timer duration phrases ([d01e5bd](https://github.com/AdamArcane/obsidian-recipebox/commit/d01e5bdb6afcdd8c660dc53c254e30c343b45e73))
+* configurable grocery list heading ([970c2de](https://github.com/AdamArcane/obsidian-recipebox/commit/970c2de73a064794ac0b26fb09de8b9819cb711c)), closes [#46](https://github.com/AdamArcane/obsidian-recipebox/issues/46)
+
+### Bug Fixes
+
+* add the missing Style Settings block ([193cce9](https://github.com/AdamArcane/obsidian-recipebox/commit/193cce9a188a829b9dd639196c66199e3483cb6c)), closes [#42](https://github.com/AdamArcane/obsidian-recipebox/issues/42)
+* don't scale per-serving nutrition with the Scale stepper ([f632542](https://github.com/AdamArcane/obsidian-recipebox/commit/f632542084638824fd9eb3c6e9974ef8ae33ef22)), closes [#47](https://github.com/AdamArcane/obsidian-recipebox/issues/47)
+* handle decimal commas and round timer durations correctly ([3b81c1c](https://github.com/AdamArcane/obsidian-recipebox/commit/3b81c1cb0beec12ae441d16906f61519cb020de3))
+* harden duration phrase compilation ([472aca9](https://github.com/AdamArcane/obsidian-recipebox/commit/472aca9fb52d2c6ba4c2cd60a1958689b149ef3a))
+
 ## [0.4.1](https://github.com/AdamArcane/obsidian-recipebox/compare/0.4.0...0.4.1) (2026-11-17)
 
 ### Bug Fixes

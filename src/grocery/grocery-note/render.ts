@@ -5,6 +5,7 @@
 import { RecipeBoxSettings } from "../../settings/settings-types";
 import { formatQuantity } from "../../parser/quantity-format";
 import { GrocerySection } from "./parse";
+import { groceryTitleLine } from "./title";
 
 export function renderGroceryLine(name: string, unit: string, quantity: number | null, checked: boolean): string {
 	const checkbox = checked ? "- [x] " : "- [ ] ";
@@ -25,7 +26,7 @@ export function renderGrocerySections(sections: GrocerySection[], settings: Reci
 		return a.category.localeCompare(b.category, undefined, { sensitivity: "base" });
 	});
 
-	const lines: string[] = ["# Grocery List", ""];
+	const lines: string[] = [groceryTitleLine(settings), ""];
 	for (const section of sorted) {
 		const content = section.lines.filter((l) => l.raw.trim());
 		if (content.length === 0) continue;

@@ -27,7 +27,10 @@ export function parseImportDuration(raw: unknown): number | null {
 	}
 
 	// The timer parser treats a bare number as minutes, which matches how
-	// exporters write "15"; its result is in seconds.
+	// exporters write "15"; its result is in seconds. User duration phrases are
+	// deliberately not passed here: this runs inside pure import adapters with no
+	// settings in scope, and import free-text durations are rare (most exporters
+	// emit ISO 8601 or seconds).
 	const seconds = parseDurationInput(text, "max");
 	return seconds !== null ? Math.max(1, Math.round(seconds / 60)) : null;
 }
